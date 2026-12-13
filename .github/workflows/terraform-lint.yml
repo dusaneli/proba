@@ -1,0 +1,26 @@
+name: Terraform Lint
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Terraform format check
+        run: terraform fmt -recursive -check .
+      - name: Terraform validate
+        run: |
+          for environment in dev test prod; do
+            terraform -chdir=environments/${environment} init -backend=false
+            terraform -chdir=environments/${environment} validate
+          done

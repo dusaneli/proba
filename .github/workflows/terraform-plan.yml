@@ -1,0 +1,27 @@
+name: Terraform Plan
+
+on:
+  pull_request:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        environment: [dev, test, prod]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Terraform init
+        working-directory: environments/${{ matrix.environment }}
+        run: terraform init -backend=false
+      - name: Terraform plan
+        working-directory: environments/${{ matrix.environment }}
+        run: terraform plan -var-file=${{ matrix.environment }}.tfvars -input=false
+

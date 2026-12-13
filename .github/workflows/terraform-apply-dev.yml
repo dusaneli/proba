@@ -1,0 +1,25 @@
+name: Apply Dev
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  apply:
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: 1.9.8
+      - name: Initialize
+        working-directory: environments/dev
+        run: terraform init -backend-config=backend.hcl
+      - name: Apply
+        working-directory: environments/dev
+        run: terraform apply -var-file=dev.tfvars -auto-approve
+
