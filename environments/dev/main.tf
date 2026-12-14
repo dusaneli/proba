@@ -33,6 +33,7 @@ module "key_vault" {
   location            = data.azurerm_resource_group.key_vault.location
   tenant_id           = data.azurerm_client_config.current.tenant_id
   object_id          = data.azurerm_client_config.current.object_id
+  log_analytics_workspace_id = module.log_analytics.workspace_id
   tags                = var.tags
 }
 #
@@ -45,12 +46,12 @@ module "key_vault" {
 #   tags                = var.tags
 # }
 #
-# module "log_analytics" {
-#   source = "../../modules/log-analytics"
-#
-#   name                = var.log_analytics_name
-#   resource_group_name = data.azurerm_resource_group.log_analytics.name
-#   location            = data.azurerm_resource_group.log_analytics.location
-#   tags                = var.tags
-# }
+module "log_analytics" {
+  source = "../../modules/log-analytics"
+
+  name                = "log-dbx-test-dule-${var.environment}"
+  resource_group_name = data.azurerm_resource_group.log_analytics.name
+  location            = data.azurerm_resource_group.log_analytics.location
+  tags                = var.tags
+}
 
