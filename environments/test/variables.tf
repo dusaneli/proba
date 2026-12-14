@@ -17,7 +17,7 @@ variable "tags" {
   description = "Common resource tags."
   type        = map(string)
   default = {
-    environment = var.environment
+    environment = "test"
     managed_by  = "terraform"
   }
 }

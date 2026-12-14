@@ -6,20 +6,18 @@ variable "subscription_id" {
 variable "location" {
   description = "Azure region."
   type        = string
-  default     = "West Europe"
 }
 
 variable "environment" {
   description = "Environment name."
   type        = string
-  default     = "prod"
 }
 
 variable "tags" {
   description = "Common resource tags."
   type        = map(string)
   default = {
-    environment = var.environment
+    environment = "prod"
     managed_by  = "terraform"
   }
 }
