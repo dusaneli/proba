@@ -24,6 +24,11 @@ variable "sku_name" {
   default     = "standard"
 }
 
+variable "object_id" {
+  description = "Object ID of the service principal."
+  type        = string
+}
+
 variable "tags" {
   description = "Tags applied to the resource."
   type        = map(string)

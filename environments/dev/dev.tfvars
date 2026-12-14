@@ -1,3 +1,4 @@
-subscription_id = "00000000-0000-0000-0000-000000000000"
+subscription_id = "4e16b1eb-b318-4396-987a-8683bee8f5ed"
 location        = "West Europe"
+environment     = "dev"
 

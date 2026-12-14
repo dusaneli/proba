@@ -1,4 +1,4 @@
-# data "azurerm_client_config" "current" {}
+data "azurerm_client_config" "current" {}
 
 data "azurerm_resource_group" "storage" {
   name = "rg-dbx-test-dule-storage-prod"
@@ -16,24 +16,25 @@ data "azurerm_resource_group" "log_analytics" {
   name = "rg-dbx-test-dule-log-prod"
 }
 
-module "storage_account" {
-  source = "../../modules/storage-account"
+# module "storage_account" {
+#   source = "../../modules/storage-account"
 
-  name                = var.storage_account_name
-  resource_group_name = data.azurerm_resource_group.storage.name
-  location            = data.azurerm_resource_group.storage.location
-  tags                = var.tags
-}
-
-# module "key_vault" {
-#   source = "../../modules/key-vault"
-#
-#   name                = var.key_vault_name
-#   resource_group_name = data.azurerm_resource_group.key_vault.name
-#   location            = data.azurerm_resource_group.key_vault.location
-#   tenant_id           = data.azurerm_client_config.current.tenant_id
+#   name                = var.storage_account_name
+#   resource_group_name = data.azurerm_resource_group.storage.name
+#   location            = data.azurerm_resource_group.storage.location
 #   tags                = var.tags
 # }
+
+module "key_vault" {
+  source = "../../modules/key-vault"
+
+  name                = "kv-dbx-test-dule-${var.environment}"
+  resource_group_name = data.azurerm_resource_group.key_vault.name
+  location            = data.azurerm_resource_group.key_vault.location
+  tenant_id           = data.azurerm_client_config.current.tenant_id
+  object_id          = data.azurerm_client_config.current.object_id
+  tags                = var.tags
+}
 #
 # module "databricks_workspace" {
 #   source = "../../modules/databricks-workspace"
