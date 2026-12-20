@@ -12,6 +12,27 @@ This repository provides reusable Terraform modules and environment configuratio
 
 ## Usage
 
+Set values for Terraform variables only in the environment's `.tfvars` file:
+
+- `environments/dev/dev.tfvars`
+- `environments/test/test.tfvars`
+- `environments/prod/prod.tfvars`
+
+For example, update `environments/dev/dev.tfvars` with values for the variables used by that environment:
+
+```hcl
+subscription_id = "00000000-0000-0000-0000-000000000000"
+location        = "West Europe"
+environment     = "dev"
+
+tags = {
+  environment = "dev"
+  managed_by  = "terraform"
+}
+```
+
+Do not provide variable values through Terraform CLI options or environment variable files. Pass the `.tfvars` file when running Terraform so the environment values are used:
+
 Initialize and apply an environment:
 
 ```bash

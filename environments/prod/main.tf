@@ -16,14 +16,24 @@ data "azurerm_resource_group" "log_analytics" {
   name = "rg-dbx-test-dule-log-prod"
 }
 
-# module "storage_account" {
-#   source = "../../modules/storage-account"
+data "azurerm_resource_group" "vnet" {
+  name = "rg-dbx-test-dule-vnet-prod"
+}
 
-#   name                = var.storage_account_name
-#   resource_group_name = data.azurerm_resource_group.storage.name
-#   location            = data.azurerm_resource_group.storage.location
-#   tags                = var.tags
-# }
+module "storage_account" {
+  source = "../../modules/storage-account"
+
+  name                = "stdbxtestdule${var.environment}"
+  resource_group_name = data.azurerm_resource_group.storage.name
+  location            = data.azurerm_resource_group.storage.location
+  ip_rules            = var.ip_rules
+  virtual_network_subnet_ids = var.virtual_network_subnet_ids
+  bypass              = var.bypass
+  account_replication_type = var.account_replication_type
+  log_analytics_workspace_id = module.log_analytics.workspace_id
+  delete_retention_days = var.delete_retention_days
+  tags                = var.tags
+}
 
 module "key_vault" {
   source = "../../modules/key-vault"

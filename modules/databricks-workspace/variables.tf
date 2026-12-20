@@ -13,6 +13,11 @@ variable "location" {
   type        = string
 }
 
+variable "environment" {
+  description = "Environment name."
+  type        = string
+}
+
 variable "sku" {
   description = "Databricks workspace SKU."
   type        = string
