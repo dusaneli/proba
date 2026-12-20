@@ -34,7 +34,7 @@ resource "azurerm_monitor_diagnostic_setting" "diags" {
   log_analytics_workspace_id = var.log_analytics_workspace_id
 
   enabled_log {
-    category = "AuditEvent"
+    category = "allLogs"
   }
 
   enabled_metric {
