@@ -31,7 +31,6 @@ variable "ip_rules" {
 variable "additional_virtual_network_subnet_ids" {
   description = "Additional subnet IDs to allow access to the storage account."
   type        = list(string)
-  default     = []
 }
 
 variable "tags" {

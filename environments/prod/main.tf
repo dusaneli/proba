@@ -41,6 +41,8 @@ data "azurerm_subnet" "snet_private" {
   resource_group_name  = data.azurerm_resource_group.vnet.name
 }
 
+# Locals variables
+
 locals {
   storage_allowed_subnet_ids = distinct(concat(
     [
