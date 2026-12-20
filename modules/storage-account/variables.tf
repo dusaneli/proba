@@ -3,6 +3,11 @@ variable "name" {
   type        = string
 }
 
+variable "container_names" {
+  description = "Names of blob containers to create in the storage account."
+  type        = set(string)
+}
+
 variable "resource_group_name" {
   description = "Name of the resource group."
   type        = string

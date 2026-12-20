@@ -1,9 +1,10 @@
 subscription_id = "4e16b1eb-b318-4396-987a-8683bee8f5ed"
 location        = "West Europe"
 environment     = "test"
+storage_container_names = ["bronze", "silver", "gold"]
 account_replication_type = "GRS"
 ip_rules = []
-virtual_network_subnet_ids = []
+additional_virtual_network_subnet_ids = []
 bypass = ["AzureServices"]
 delete_retention_days = 14
 tags = {

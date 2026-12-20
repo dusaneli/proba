@@ -13,6 +13,11 @@ variable "environment" {
   type        = string
 }
 
+variable "storage_container_names" {
+  description = "Names of blob containers to create in the storage account."
+  type        = set(string)
+}
+
 variable "bypass" {
   description = "Specifies which traffic can bypass the network rules."
   type        = list(string)
@@ -23,9 +28,10 @@ variable "ip_rules" {
   type        = list(string)
 }
 
-variable "virtual_network_subnet_ids" {
-  description = "List of virtual network subnet IDs to allow access to the storage account."
+variable "additional_virtual_network_subnet_ids" {
+  description = "Additional subnet IDs to allow access to the storage account."
   type        = list(string)
+  default     = []
 }
 
 variable "account_replication_type" {

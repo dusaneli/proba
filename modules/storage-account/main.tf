@@ -1,11 +1,11 @@
 resource "azurerm_storage_account" "st" {
-  name                            = var.name
-  resource_group_name             = var.resource_group_name
-  location                        = var.location
-  account_tier                    = var.account_tier
-  account_replication_type        = var.account_replication_type
-  account_kind                    = "StorageV2"
-  shared_access_key_enabled        = false
+  name                      = var.name
+  resource_group_name       = var.resource_group_name
+  location                  = var.location
+  account_tier              = var.account_tier
+  account_replication_type  = var.account_replication_type
+  account_kind              = "StorageV2"
+  shared_access_key_enabled = false
 
   network_rules {
     default_action             = "Deny"
@@ -20,12 +20,19 @@ resource "azurerm_storage_account" "st" {
     }
   }
 
-  tags                            = var.tags
+  tags = var.tags
+}
+
+resource "azurerm_storage_container" "containers" {
+  for_each = var.container_names
+
+  name               = each.value
+  storage_account_id = azurerm_storage_account.st.id
 }
 
 resource "azurerm_monitor_diagnostic_setting" "diags" {
-  name               = "${var.name}-diagnostic"
-  target_resource_id = azurerm_storage_account.st.id
+  name                       = "${var.name}-diagnostic"
+  target_resource_id         = azurerm_storage_account.st.id
   log_analytics_workspace_id = var.log_analytics_workspace_id
 
   enabled_log {
