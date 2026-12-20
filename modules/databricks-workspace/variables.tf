@@ -18,10 +18,34 @@ variable "environment" {
   type        = string
 }
 
-variable "sku" {
-  description = "Databricks workspace SKU."
+variable "public_subnet_name" {
+  description = "Name of the public subnet."
   type        = string
-  default     = "standard"
+}
+
+variable "private_subnet_name" {
+  description = "Name of the private subnet."
+  type        = string
+}
+
+variable "virtual_network_id" {
+  description = "ID of the virtual network."
+  type        = string
+}
+
+variable "public_subnet_network_security_group_association_id" {
+  description = "ID of the public subnet network security group association."
+  type        = string
+}
+
+variable "private_subnet_network_security_group_association_id" {
+  description = "ID of the private subnet network security group association."
+  type        = string
+}
+
+variable "log_analytics_workspace_id" {
+  description = "ID of the Log Analytics workspace."
+  type        = string
 }
 
 variable "tags" {
