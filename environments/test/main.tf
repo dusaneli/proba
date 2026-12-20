@@ -1,5 +1,7 @@
 data "azurerm_client_config" "current" {}
 
+# Data sources - Resource Groups
+
 data "azurerm_resource_group" "storage" {
   name = "rg-dbx-test-dule-storage-test"
 }
@@ -19,6 +21,27 @@ data "azurerm_resource_group" "log_analytics" {
 data "azurerm_resource_group" "vnet" {
   name = "rg-dbx-test-dule-vnet-test"
 }
+
+# Data sources - VNet and Subnets
+
+data "azurerm_virtual_network" "vnet" {
+  name                = "vnet-dbx-test-dule-dev"
+  resource_group_name = data.azurerm_resource_group.vnet.name
+}
+
+data "azurerm_subnet" "snet_public" {
+  name                 = "snet-dbx-public"
+  virtual_network_name = data.azurerm_virtual_network.vnet.name
+  resource_group_name  = data.azurerm_resource_group.vnet.name
+}
+
+data "azurerm_subnet" "snet_private" {
+  name                 = "snet-dbx-private"
+  virtual_network_name = data.azurerm_virtual_network.vnet.name
+  resource_group_name  = data.azurerm_resource_group.vnet.name
+}
+
+# Modules
 
 module "storage_account" {
   source = "../../modules/storage-account"
