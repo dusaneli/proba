@@ -13,8 +13,8 @@ variable "location" {
   type        = string
 }
 
-variable "environment" {
-  description = "Environment name."
+variable "managed_resource_group_name" {
+  description = "Name of the managed resource group."
   type        = string
 }
 

@@ -13,7 +13,7 @@ resource "azurerm_databricks_workspace" "adw" {
   resource_group_name = var.resource_group_name
   location            = var.location
   sku                 = "premium"
-  managed_resource_group_name = "rg-dbx-test-dule-managed-${var.environment}"
+  managed_resource_group_name = var.managed_resource_group_name
   public_network_access_enabled = true
   network_security_group_rules_required = "AllRules" # Required when public_network_access_enabled is set to false
   access_connector_id = azurerm_databricks_access_connector.access_connector.id

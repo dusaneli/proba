@@ -1,5 +1,7 @@
 data "azurerm_client_config" "current" {}
 
+# Data sources - Resource groups
+
 data "azurerm_resource_group" "storage" {
   name = "rg-dbx-test-dule-storage-dev"
 }
@@ -19,6 +21,27 @@ data "azurerm_resource_group" "log_analytics" {
 data "azurerm_resource_group" "vnet" {
   name = "rg-dbx-test-dule-vnet-dev"
 }
+
+# Data sources - VNet and Subnets
+
+data "azurerm_virtual_network" "vnet" {
+  name                = "vnet-dbx-test-dule-dev"
+  resource_group_name = data.azurerm_resource_group.vnet.name
+}
+
+data "azurerm_subnet" "snet_public" {
+  name                 = "snet-dbx-public"
+  virtual_network_name = data.azurerm_virtual_network.vnet.name
+  resource_group_name  = data.azurerm_resource_group.vnet.name
+}
+
+data "azurerm_subnet" "snet_private" {
+  name                 = "snet-dbx-private"
+  virtual_network_name = data.azurerm_virtual_network.vnet.name
+  resource_group_name  = data.azurerm_resource_group.vnet.name
+}
+
+# Modules
 
 module "storage_account" {
   source = "../../modules/storage-account"
@@ -45,16 +68,23 @@ module "key_vault" {
   log_analytics_workspace_id = module.log_analytics.workspace_id
   tags                = var.tags
 }
-#
-# module "databricks_workspace" {
-#   source = "../../modules/databricks-workspace"
-#
-#   name                = var.databricks_workspace_name
-#   resource_group_name = data.azurerm_resource_group.databricks.name
-#   location            = data.azurerm_resource_group.databricks.location
-#   tags                = var.tags
-# }
-#
+
+module "databricks_workspace" {
+  source = "../../modules/databricks-workspace"
+
+  name                = "dbw-dbx-test-dule-${var.environment}"
+  resource_group_name = data.azurerm_resource_group.databricks.name
+  location            = data.azurerm_resource_group.databricks.location
+  managed_resource_group_name = "rg-dbx-test-dule-managed-${var.environment}"
+  log_analytics_workspace_id = module.log_analytics.workspace_id
+  public_subnet_name  = data.azurerm_subnet.snet_public.name
+  private_subnet_name = data.azurerm_subnet.snet_private.name
+  virtual_network_id  = data.azurerm_virtual_network.vnet.id
+  public_subnet_network_security_group_association_id  = data.azurerm_subnet.snet_public.network_security_group_association_id
+  private_subnet_network_security_group_association_id = data.azurerm_subnet.snet_private.network_security_group_association_id
+  tags                = var.tags  
+}
+
 module "log_analytics" {
   source = "../../modules/log-analytics"
 
