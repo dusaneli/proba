@@ -9,11 +9,12 @@ resource "azurerm_key_vault" "kv" {
   sku_name = "standard"
 
   network_acls {
-    default_action             = "Allow"
-    bypass                     = "AzureServices"
-    ip_rules                   = []
-    virtual_network_subnet_ids = []
+    default_action             = "Deny"
+    bypass                     = var.bypass
+    ip_rules                   = var.ip_rules
+    virtual_network_subnet_ids = var.virtual_network_subnet_ids
   }
+  
   tags = var.tags
 }
 

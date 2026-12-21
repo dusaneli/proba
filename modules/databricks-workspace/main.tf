@@ -17,6 +17,7 @@ resource "azurerm_databricks_workspace" "adw" {
   public_network_access_enabled = true
   network_security_group_rules_required = "AllRules" # Required when public_network_access_enabled is set to false
   access_connector_id = azurerm_databricks_access_connector.access_connector.id
+  default_storage_firewall_enabled = true
 
   custom_parameters {
     no_public_ip        = true

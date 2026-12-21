@@ -1,15 +1,11 @@
 output "id" {
   description = "Storage account resource ID."
-  value       = azurerm_storage_account.this.id
+  value       = azurerm_storage_account.st.id
 }
 
 output "name" {
   description = "Storage account name."
-  value       = azurerm_storage_account.this.name
+  value       = azurerm_storage_account.st.name
 }
 
-output "primary_blob_endpoint" {
-  description = "Primary blob endpoint."
-  value       = azurerm_storage_account.this.primary_blob_endpoint
-}
 
