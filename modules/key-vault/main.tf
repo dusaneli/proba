@@ -10,7 +10,7 @@ resource "azurerm_key_vault" "kv" {
 
   network_acls {
     default_action             = "Deny"
-    bypass                     = var.bypass
+    bypass                     = "AzureServices"
     ip_rules                   = var.ip_rules
     virtual_network_subnet_ids = var.virtual_network_subnet_ids
   }
