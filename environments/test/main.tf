@@ -62,7 +62,6 @@ module "storage_account" {
   container_names            = var.storage_container_names
   ip_rules                   = var.ip_rules
   virtual_network_subnet_ids = local.storage_allowed_subnet_ids
-  bypass                     = var.bypass
   account_replication_type   = var.account_replication_type
   log_analytics_workspace_id = module.log_analytics.workspace_id
   delete_retention_days      = var.delete_retention_days
@@ -79,7 +78,6 @@ module "key_vault" {
   object_id                  = data.azurerm_client_config.current.object_id
   ip_rules                   = var.ip_rules
   virtual_network_subnet_ids = local.storage_allowed_subnet_ids
-  bypass                     = var.bypass
   log_analytics_workspace_id = module.log_analytics.workspace_id
   tags                       = var.tags
 }

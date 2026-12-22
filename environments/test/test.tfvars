@@ -5,7 +5,6 @@ storage_container_names = ["bronze", "silver", "gold"]
 account_replication_type = "GRS"
 ip_rules = []
 additional_virtual_network_subnet_ids = []
-bypass = ["AzureServices"]
 delete_retention_days = 14
 tags = {
   environment = "test"

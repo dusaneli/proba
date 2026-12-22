@@ -9,7 +9,7 @@ resource "azurerm_storage_account" "st" {
 
   network_rules {
     default_action             = "Deny"
-    bypass                     = var.bypass
+    bypass                     = []
     ip_rules                   = var.ip_rules
     virtual_network_subnet_ids = var.virtual_network_subnet_ids
   }

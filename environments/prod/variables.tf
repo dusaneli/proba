@@ -18,11 +18,6 @@ variable "storage_container_names" {
   type        = set(string)
 }
 
-variable "bypass" {
-  description = "Specifies which traffic can bypass the network rules."
-  type        = list(string)
-}
-
 variable "ip_rules" {
   description = "List of IP rules to allow access to the storage account."
   type        = list(string)
