@@ -42,8 +42,8 @@ terraform plan -var-file=dev.tfvars
 terraform apply -var-file=dev.tfvars
 ```
 
-Run formatting and validation from the repository root:
+Initialize an environment and run repository formatting and validation:
 
 ```bash
-./scripts/fmt-validate.sh
+./scripts/init.sh dev
 ```

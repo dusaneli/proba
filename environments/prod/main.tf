@@ -95,8 +95,8 @@ module "databricks_workspace" {
   public_subnet_name                                   = data.azurerm_subnet.snet_public.name
   private_subnet_name                                  = data.azurerm_subnet.snet_private.name
   virtual_network_id                                   = data.azurerm_virtual_network.vnet.id
-  public_subnet_network_security_group_association_id  = data.azurerm_subnet.snet_public.network_security_group_association_id
-  private_subnet_network_security_group_association_id = data.azurerm_subnet.snet_private.network_security_group_association_id
+  public_subnet_network_security_group_association_id  = data.azurerm_subnet.snet_public.network_security_group_id
+  private_subnet_network_security_group_association_id = data.azurerm_subnet.snet_private.network_security_group_id
   tags                                                 = var.tags
 }
 
