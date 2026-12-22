@@ -60,7 +60,7 @@ module "storage_account" {
 
   name                       = "stdbxtestdule${var.environment}"
   resource_group_name        = data.azurerm_resource_group.storage.name
-  location                   = data.azurerm_resource_group.storage.location
+  location                   = var.location
   container_names            = var.storage_container_names
   ip_rules                   = var.ip_rules
   virtual_network_subnet_ids = local.storage_allowed_subnet_ids
@@ -74,7 +74,7 @@ module "key_vault" {
 
   name                       = "kv-dbx-test-dule-${var.environment}"
   resource_group_name        = data.azurerm_resource_group.key_vault.name
-  location                   = data.azurerm_resource_group.key_vault.location
+  location                   = var.location
   tenant_id                  = data.azurerm_client_config.current.tenant_id
   object_id                  = data.azurerm_client_config.current.object_id
   ip_rules                   = var.ip_rules
@@ -88,7 +88,7 @@ module "databricks_workspace" {
 
   name                                                 = "dbw-dbx-test-dule-${var.environment}"
   resource_group_name                                  = data.azurerm_resource_group.databricks.name
-  location                                             = data.azurerm_resource_group.databricks.location
+  location                                             = var.location
   managed_resource_group_name                          = "rg-dbx-test-dule-managed-${var.environment}"
   log_analytics_workspace_id                           = module.log_analytics.workspace_id
   public_subnet_name                                   = data.azurerm_subnet.snet_public.name
@@ -104,7 +104,7 @@ module "log_analytics" {
 
   name                = "log-dbx-test-dule-${var.environment}"
   resource_group_name = data.azurerm_resource_group.log_analytics.name
-  location            = data.azurerm_resource_group.log_analytics.location
+  location            = var.location
   tags                = var.tags
 }
 
