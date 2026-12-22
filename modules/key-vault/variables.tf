@@ -18,12 +18,6 @@ variable "tenant_id" {
   type        = string
 }
 
-variable "sku_name" {
-  description = "Key Vault SKU."
-  type        = string
-  default     = "standard"
-}
-
 variable "object_id" {
   description = "Object ID of the service principal."
   type        = string
