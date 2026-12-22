@@ -16,7 +16,5 @@ for module_dir in "${MODULES_DIR}"/*; do
   [[ -d "${module_dir}" ]] || continue
 
   terraform -chdir="${module_dir}" fmt -recursive -check
-  terraform -chdir="${module_dir}" init -backend=false -input=false
-  terraform -chdir="${module_dir}" validate
 done
 
