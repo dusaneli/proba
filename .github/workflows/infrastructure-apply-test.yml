@@ -1,4 +1,4 @@
-name: Apply Test
+name: Infrastructure Apply Test
 
 on:
   workflow_dispatch:

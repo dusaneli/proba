@@ -1,4 +1,4 @@
-name: Apply Dev
+name: Infrastructure Apply Dev
 
 on:
   workflow_dispatch:

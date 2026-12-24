@@ -1,4 +1,4 @@
-name: Apply Prod
+name: Infrastructure Apply Prod
 
 on:
   workflow_dispatch:

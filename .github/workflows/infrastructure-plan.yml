@@ -1,4 +1,4 @@
-name: Terraform Plan
+name: Infrastructure Plan
 
 on:
   pull_request:
