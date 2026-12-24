@@ -1,0 +1,52 @@
+name: Apply Dev
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/dev
+        run: terraform init -backend-config=backend.hcl
+      - name: Plan
+        working-directory: environments/dev
+        run: terraform plan -input=false -var-file=dev.tfvars -out=tfplan
+      - name: Show plan for review
+        working-directory: environments/dev
+        run: terraform show -no-color tfplan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: dev-tfplan
+          path: environments/dev/tfplan
+          retention-days: 1
+
+  apply:
+    needs: plan
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/dev
+        run: terraform init -backend-config=backend.hcl
+      - uses: actions/download-artifact@v4
+        with:
+          name: dev-tfplan
+          path: environments/dev
+      - name: Apply reviewed plan
+        working-directory: environments/dev
+        run: terraform apply -input=false tfplan
+
