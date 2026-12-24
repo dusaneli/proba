@@ -15,11 +15,14 @@ jobs:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.8
+          terraform_version: latest
       - name: Initialize
         working-directory: environments/dev
         run: terraform init -backend-config=backend.hcl
+      - name: Plan
+        working-directory: environments/dev
+        run: terraform plan -input=false -var-file=dev.tfvars -out=tfplan
       - name: Apply
         working-directory: environments/dev
-        run: terraform apply -var-file=dev.tfvars -auto-approve
+        run: terraform apply -input=false tfplan
 

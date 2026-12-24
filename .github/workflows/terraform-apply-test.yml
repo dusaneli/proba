@@ -2,6 +2,13 @@ name: Apply Test
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Apply Dev
+    types:
+      - completed
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -12,10 +19,15 @@ jobs:
     runs-on: ubuntu-latest
     environment: test
     steps:
+      - name: Require successful Apply Dev
+        if: ${{ github.event_name == 'workflow_run' && github.event.workflow_run.conclusion != 'success' }}
+        run: exit 1
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.8
+          terraform_version: latest
       - name: Initialize
         working-directory: environments/test
         run: terraform init -backend-config=backend.hcl

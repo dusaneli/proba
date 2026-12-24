@@ -2,6 +2,13 @@ name: Apply Prod
 
 on:
   workflow_dispatch:
+  workflow_run:
+    workflows:
+      - Apply Test
+    types:
+      - completed
+    branches:
+      - main
 
 permissions:
   contents: read
@@ -11,11 +18,14 @@ jobs:
   apply:
     runs-on: ubuntu-latest
     environment: prod
+    if: ${{ github.event_name == 'workflow_dispatch' || (github.event.workflow_run.conclusion == 'success' && github.event.workflow_run.event == 'workflow_run') }}
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: 1.9.8
+          terraform_version: latest
       - name: Initialize
         working-directory: environments/prod
         run: terraform init -backend-config=backend.hcl
