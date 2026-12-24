@@ -9,3 +9,7 @@ The infrastructure is organized into reusable modules and separate environment c
 
 Dev, test, and production environments use the same modules with environment-specific names and settings.
 
+## Manually managed Azure resources
+
+Resource groups, virtual networks (VNets), and subnets also exist in each environment, but are created manually in the Azure portal and are not managed by Terraform.
+
