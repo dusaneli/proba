@@ -1,0 +1,66 @@
+name: Infrastructure Apply All
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+  ARM_USE_OIDC: "true"
+  ARM_USE_AZUREAD: "true"
+
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, test, prod]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/${{ matrix.environment }}
+        run: terraform init -backend-config=backend.hcl
+      - name: Plan
+        working-directory: environments/${{ matrix.environment }}
+        run: terraform plan -input=false -var-file=${{ matrix.environment }}.tfvars -out=tfplan
+      - name: Show plan for review
+        working-directory: environments/${{ matrix.environment }}
+        run: terraform show -no-color tfplan
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.environment }}-tfplan
+          path: environments/${{ matrix.environment }}/tfplan
+          retention-days: 1
+
+  apply:
+    needs: plan
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        environment: [dev, test, prod]
+    environment: ${{ matrix.environment }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/${{ matrix.environment }}
+        run: terraform init -backend-config=backend.hcl
+      - uses: actions/download-artifact@v4
+        with:
+          name: ${{ matrix.environment }}-tfplan
+          path: environments/${{ matrix.environment }}
+      - name: Apply reviewed plan
+        working-directory: environments/${{ matrix.environment }}
+        run: terraform apply -input=false tfplan

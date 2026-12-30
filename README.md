@@ -38,6 +38,24 @@ az account show
 
 The Azure identity running Terraform needs permission to manage the resources and read or write the backend state in the resource group and storage account configured by `environments/<environment>/backend.hcl`. Update the matching environment `.tfvars` file and backend configuration when moving to a different Azure subscription or state storage account.
 
+## GitHub Actions Azure authentication
+
+The GitHub Actions workflows authenticate Terraform to Azure using OIDC with a Microsoft Entra service principal; they do not use a client secret. In the repository's **Settings > Secrets and variables > Actions**, configure these repository secrets:
+
+- `AZURE_CLIENT_ID`: service principal application (client) ID.
+- `AZURE_TENANT_ID`: Microsoft Entra tenant ID.
+- `AZURE_SUBSCRIPTION_ID`: subscription ID used by the Terraform environments.
+
+Add federated credentials to that service principal for the GitHub Actions issuer `https://token.actions.githubusercontent.com` and audience `api://AzureADTokenExchange`. The workflows use these subjects:
+
+- `repo:dusaneli/proba:ref:refs/heads/main` for the plan jobs in manually dispatched apply workflows.
+- `repo:dusaneli/proba:pull_request` for PR validation.
+- `repo:dusaneli/proba:environment:dev`, `repo:dusaneli/proba:environment:test`, and `repo:dusaneli/proba:environment:prod` for the corresponding apply jobs.
+
+Run manually dispatched apply workflows from the `main` branch so their plan jobs match the configured federated credential.
+
+The PR workflow uses the remote state backend and OIDC, so PRs from forks are intentionally skipped. Grant the service principal `Storage Blob Data Contributor` on the Terraform state container and only the Azure resource permissions needed for planning and deployment. Configure the GitHub `dev`, `test`, and `prod` environments with any required deployment protection rules.
+
 Verify the toolchain:
 
 ```bash
