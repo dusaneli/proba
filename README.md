@@ -93,8 +93,7 @@ Initialize and apply an environment:
 
 ```bash
 cd environments/dev
-terraform init -backend-config=backend.hcl
-terraform plan -var-file=dev.tfvars
+terraform init -backend-config=backend.hc
 ```
 
 Initialize an environment and run repository formatting and validation:
