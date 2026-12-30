@@ -95,7 +95,6 @@ Initialize and apply an environment:
 cd environments/dev
 terraform init -backend-config=backend.hcl
 terraform plan -var-file=dev.tfvars
-terraform apply -var-file=dev.tfvars
 ```
 
 Initialize an environment and run repository formatting and validation:
