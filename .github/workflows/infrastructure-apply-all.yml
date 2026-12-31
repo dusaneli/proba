@@ -41,26 +41,65 @@ jobs:
           path: environments/${{ matrix.environment }}/tfplan
           retention-days: 1
 
-  apply:
+  apply-dev:
+    name: Apply dev
     needs: plan
     runs-on: ubuntu-latest
-    strategy:
-      fail-fast: false
-      matrix:
-        environment: [dev, test, prod]
-    environment: ${{ matrix.environment }}
+    environment: dev
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
           terraform_version: latest
       - name: Initialize
-        working-directory: environments/${{ matrix.environment }}
+        working-directory: environments/dev
         run: terraform init -backend-config=backend.hcl
       - uses: actions/download-artifact@v4
         with:
-          name: ${{ matrix.environment }}-tfplan
-          path: environments/${{ matrix.environment }}
+          name: dev-tfplan
+          path: environments/dev
       - name: Apply reviewed plan
-        working-directory: environments/${{ matrix.environment }}
+        working-directory: environments/dev
+        run: terraform apply -input=false tfplan
+
+  apply-test:
+    name: Apply test
+    needs: [plan, apply-dev]
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/test
+        run: terraform init -backend-config=backend.hcl
+      - uses: actions/download-artifact@v4
+        with:
+          name: test-tfplan
+          path: environments/test
+      - name: Apply reviewed plan
+        working-directory: environments/test
+        run: terraform apply -input=false tfplan
+
+  apply-prod:
+    name: Apply prod
+    needs: [plan, apply-test]
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/prod
+        run: terraform init -backend-config=backend.hcl
+      - uses: actions/download-artifact@v4
+        with:
+          name: prod-tfplan
+          path: environments/prod
+      - name: Apply reviewed plan
+        working-directory: environments/prod
         run: terraform apply -input=false tfplan
