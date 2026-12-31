@@ -8,6 +8,10 @@ terraform {
     }
   }
 
-  backend "azurerm" {}
+  backend "azurerm" {
+    use_oidc         = true
+    use_azuread_auth = true
+    use_cli          = false
+  }
 }
 

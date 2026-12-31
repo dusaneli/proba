@@ -48,13 +48,13 @@ The GitHub Actions workflows authenticate Terraform to Azure using OIDC with a M
 
 Add federated credentials to that service principal for the GitHub Actions issuer `https://token.actions.githubusercontent.com` and audience `api://AzureADTokenExchange`. The workflows use these subjects:
 
-- `repo:dusaneli/proba:ref:refs/heads/main` for the plan jobs in manually dispatched apply workflows.
-- `repo:dusaneli/proba:pull_request` for PR validation.
-- `repo:dusaneli/proba:environment:dev`, `repo:dusaneli/proba:environment:test`, and `repo:dusaneli/proba:environment:prod` for the corresponding apply jobs.
+- `repo:dusaneli@34170257/proba@112790049:ref:refs/heads/main` for the plan jobs in manually dispatched apply workflows.
+- `repo:dusaneli@34170257/proba@112790049:pull_request` for PR validation.
+- `repo:dusaneli@34170257/proba@112790049:environment:dev`, `repo:dusaneli@34170257/proba@112790049:environment:test`, and `repo:dusaneli@34170257/proba@112790049:environment:prod` for the corresponding apply jobs.
 
 Run manually dispatched apply workflows from the `main` branch so their plan jobs match the configured federated credential.
 
-The PR workflow uses the remote state backend and OIDC, so PRs from forks are intentionally skipped. Grant the service principal `Storage Blob Data Contributor` on the Terraform state container and only the Azure resource permissions needed for planning and deployment. Configure the GitHub `dev`, `test`, and `prod` environments with any required deployment protection rules.
+The PR workflow uses the remote state backend and OIDC; PRs from forks are skipped because GitHub does not provide repository secrets to them. Grant the service principal `Storage Blob Data Contributor` on the Terraform state container and only the Azure resource permissions needed for planning and deployment. Configure the GitHub `dev`, `test`, and `prod` environments with any required deployment protection rules.
 
 Verify the toolchain:
 
