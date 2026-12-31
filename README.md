@@ -46,11 +46,11 @@ The GitHub Actions workflows authenticate Terraform to Azure using OIDC with a M
 - `AZURE_TENANT_ID`: Microsoft Entra tenant ID.
 - `AZURE_SUBSCRIPTION_ID`: subscription ID used by the Terraform environments.
 
-Add federated credentials to that service principal for the GitHub Actions issuer `https://token.actions.githubusercontent.com` and audience `api://AzureADTokenExchange`. The workflows use these subjects:
+Add federated credentials to that service principal for the GitHub Actions issuer `https://token.actions.githubusercontent.com` and audience `api://AzureADTokenExchange`. The workflows use these subjects (matching the claims emitted by this repository's GitHub Actions tokens):
 
-- `repo:dusaneli@34170257/proba@112790049:ref:refs/heads/main` for the plan jobs in manually dispatched apply workflows.
-- `repo:dusaneli@34170257/proba@112790049:pull_request` for PR validation.
-- `repo:dusaneli@34170257/proba@112790049:environment:dev`, `repo:dusaneli@34170257/proba@112790049:environment:test`, and `repo:dusaneli@34170257/proba@112790049:environment:prod` for the corresponding apply jobs.
+- `repo:dusaneli/proba:ref:refs/heads/main` for plan jobs in manually dispatched apply workflows.
+- `repo:dusaneli/proba:pull_request` for PR validation.
+- `repo:dusaneli/proba:environment:dev`, `repo:dusaneli/proba:environment:test`, and `repo:dusaneli/proba:environment:prod` for the corresponding apply jobs.
 
 Run manually dispatched apply workflows from the `main` branch so their plan jobs match the configured federated credential.
 
