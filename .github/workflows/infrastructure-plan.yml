@@ -45,6 +45,38 @@ jobs:
             echo "::error::GitHub Actions did not provide an OIDC token request"
             exit 1
           fi
+      - name: Inspect Azure OIDC claims
+        shell: bash
+        run: |
+          node <<'NODE'
+          (async () => {
+            const endpoint = new URL(process.env.ACTIONS_ID_TOKEN_REQUEST_URL);
+            endpoint.searchParams.set("audience", "api://AzureADTokenExchange");
+            const response = await fetch(endpoint, {
+              headers: {
+                Authorization: `bearer ${process.env.ACTIONS_ID_TOKEN_REQUEST_TOKEN}`,
+              },
+            });
+            if (!response.ok) {
+              throw new Error(`GitHub OIDC token request failed (${response.status})`);
+            }
+
+            const { value: token } = await response.json();
+            const payload = token.split(".")[1];
+            if (!payload) {
+              throw new Error("GitHub returned an invalid OIDC token");
+            }
+            const claims = JSON.parse(Buffer.from(payload, "base64url").toString("utf8"));
+            console.log(JSON.stringify({
+              issuer: claims.iss,
+              subject: claims.sub,
+              audience: claims.aud,
+            }, null, 2));
+          })().catch((error) => {
+            console.error(error.message);
+            process.exit(1);
+          });
+          NODE
       - name: Terraform init
         working-directory: environments/${{ matrix.environment }}
         run: terraform init -backend-config=backend.hcl
