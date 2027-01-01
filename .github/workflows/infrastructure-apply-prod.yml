@@ -16,12 +16,13 @@ env:
 
 jobs:
   plan:
+    if: github.ref == 'refs/heads/main'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: latest
+          terraform_version: 1.17.3
       - name: Initialize
         working-directory: environments/prod
         run: terraform init -backend-config=backend.hcl
@@ -45,7 +46,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: hashicorp/setup-terraform@v3
         with:
-          terraform_version: latest
+          terraform_version: 1.17.3
       - name: Initialize
         working-directory: environments/prod
         run: terraform init -backend-config=backend.hcl
