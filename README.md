@@ -56,6 +56,8 @@ Run manually dispatched apply workflows from the `main` branch so their plan job
 
 The PR workflow uses the remote state backend and OIDC; PRs from forks are skipped because GitHub does not provide repository secrets to them. Grant the service principal `Storage Blob Data Contributor` on the Terraform state container and only the Azure resource permissions needed for planning and deployment. Configure the GitHub `dev`, `test`, and `prod` environments with any required deployment protection rules.
 
+To destroy all managed resources, run **Infrastructure Destroy All** from the Actions tab and enter `DESTROY` as confirmation. It destroys dev, then test, then prod; each job uses its matching GitHub environment, so configure environment protection rules (especially for prod) as appropriate. The workflow automatically approves Terraform's destroy operation; this permanently deletes resources managed by these configurations.
+
 Verify the toolchain:
 
 ```bash
