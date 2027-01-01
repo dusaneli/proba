@@ -25,7 +25,7 @@ data "azurerm_resource_group" "vnet" {
 # Data sources - VNet and Subnets
 
 data "azurerm_virtual_network" "vnet" {
-  name                = "vnet-dbx-test-dule-dev"
+  name                = "vnet-dbx-test-dule-prod"
   resource_group_name = data.azurerm_resource_group.vnet.name
 }
 
