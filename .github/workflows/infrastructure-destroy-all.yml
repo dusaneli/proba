@@ -1,0 +1,84 @@
+name: Infrastructure Destroy All
+
+on:
+  workflow_dispatch:
+    inputs:
+      confirmation:
+        description: Type DESTROY to delete resources in dev, test, and prod
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  id-token: write
+
+env:
+  ARM_CLIENT_ID: ${{ secrets.AZURE_CLIENT_ID }}
+  ARM_TENANT_ID: ${{ secrets.AZURE_TENANT_ID }}
+  ARM_SUBSCRIPTION_ID: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+  ARM_USE_OIDC: "true"
+  ARM_USE_AZUREAD: "true"
+
+jobs:
+  confirm:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Verify confirmation
+        env:
+          CONFIRMATION: ${{ inputs.confirmation }}
+        run: |
+          if [ "$CONFIRMATION" != "DESTROY" ]; then
+            echo "::error::Confirmation must be exactly DESTROY."
+            exit 1
+          fi
+
+  destroy-dev:
+    name: Destroy dev
+    needs: confirm
+    runs-on: ubuntu-latest
+    environment: dev
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/dev
+        run: terraform init -backend-config=backend.hcl
+      - name: Destroy
+        working-directory: environments/dev
+        run: terraform destroy -input=false -auto-approve -var-file=dev.tfvars
+
+  destroy-test:
+    name: Destroy test
+    needs: destroy-dev
+    runs-on: ubuntu-latest
+    environment: test
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/test
+        run: terraform init -backend-config=backend.hcl
+      - name: Destroy
+        working-directory: environments/test
+        run: terraform destroy -input=false -auto-approve -var-file=test.tfvars
+
+  destroy-prod:
+    name: Destroy prod
+    needs: destroy-test
+    runs-on: ubuntu-latest
+    environment: prod
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+        with:
+          terraform_version: latest
+      - name: Initialize
+        working-directory: environments/prod
+        run: terraform init -backend-config=backend.hcl
+      - name: Destroy
+        working-directory: environments/prod
+        run: terraform destroy -input=false -auto-approve -var-file=prod.tfvars
