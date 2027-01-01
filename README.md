@@ -66,7 +66,7 @@ pre-commit --version
 terraform-docs --version
 ```
 
-## Usage
+## Variables Values
 
 Set values for Terraform variables only in the environment's `.tfvars` file:
 
